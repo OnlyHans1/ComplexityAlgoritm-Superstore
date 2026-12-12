@@ -15,3 +15,5 @@
 Merge Sort and Selection Sort
 
 Fitur Urutkan Transaksi berdasarkan Nilai penjualan (dashboard retail)
+
+Kolom Sales(nilai penjualan)

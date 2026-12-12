@@ -1,6 +1,7 @@
 package service;
 
 import service.ISortStrategy;
+import model.Transaksi;
 
 public class InsertionSort implements ISortStrategy {
     private long perbandingan;
@@ -10,7 +11,7 @@ public class InsertionSort implements ISortStrategy {
     }
 
     @Override
-    public void(Transaksi[] data){
+    public void sort(Transaksi[] data){
 
     }
 

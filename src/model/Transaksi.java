@@ -15,15 +15,15 @@ public class Transaksi {
         return orderId;
     }
 
-    public String category(){
+    public String getCategory(){
         return category;
     }
 
-    public double sales(){
+    public double getSales(){
         return sales;
     }
 
-    public double discount(){
+    public double getDiscount(){
         return discount;
     }
 }
