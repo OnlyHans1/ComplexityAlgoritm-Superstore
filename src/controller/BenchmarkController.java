@@ -10,18 +10,18 @@ public class BenchmarkController {
     private BenchmarkService benchmarkService;
 
     public BenchmarkController(BenchmarkService benchmarkService) {
-
+        this.benchmarkService = benchmarkService;
     }
 
-    public void jalankan(Transaksi[] data){
-
+    public void jalankan(Transaksi[] sumber) {
+        
     }
 
-    private void cetakTabel(ArrayList<HasilSort> hasil){
-
+    private void cetakTabel(ArrayList<HasilSort> hasil) {
+        
     }
 
-    private void cetakGrafikAscii(ArrayList<HasilSort>, String skenario){
-
+    private void cetakGrafikAscii(ArrayList<HasilSort> hasil, String skenario) {
+        
     }
 }

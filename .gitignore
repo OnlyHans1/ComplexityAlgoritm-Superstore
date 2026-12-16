@@ -1,6 +1,8 @@
 # Compiled Java class files & build folders
 *.class
 out/
+hasil/
+screenshots/
 bin/
 build/
 

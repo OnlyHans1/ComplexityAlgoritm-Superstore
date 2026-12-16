@@ -26,7 +26,7 @@
         <mxCell id="lt_3" value="" style="strokeColor=none;fillColor=none;" vertex="1" parent="1">
           <mxGeometry x="186" y="121" width="2" height="2" as="geometry" />
         </mxCell>
-        <mxCell id="ltxt_5" value="&lt;b&gt;Realisasi (implements)&lt;/b&gt;: Class mengimplementasikan kontrak interface SortStrategy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;fontSize=11;fontColor=#1F2937;" vertex="1" parent="1">
+        <mxCell id="ltxt_5" value="&lt;b&gt;Realisasi (implements)&lt;/b&gt;: Class mengimplementasikan kontrak interface ISortStrategy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;fontSize=11;fontColor=#1F2937;" vertex="1" parent="1">
           <mxGeometry x="196" y="112" width="490" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ls_6" value="" style="strokeColor=none;fillColor=none;" vertex="1" parent="1">
@@ -104,13 +104,13 @@
         <mxCell id="cls_SortService" value="&lt;b&gt;SortService&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;swimlaneFillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=1.6;rounded=1;arcSize=4;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
           <mxGeometry x="130" y="650" width="455" height="124" as="geometry" />
         </mxCell>
-        <mxCell id="attr_31" value="- strategi : SortStrategy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Consolas,Courier New,monospace;fontSize=11.5;fontColor=#1F2937;" vertex="1" parent="cls_SortService">
+        <mxCell id="attr_31" value="- strategi : ISortStrategy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Consolas,Courier New,monospace;fontSize=11.5;fontColor=#1F2937;" vertex="1" parent="cls_SortService">
           <mxGeometry x="0" y="34" width="455" height="30" as="geometry" />
         </mxCell>
         <mxCell id="sep_32" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#15803D;" vertex="1" parent="cls_SortService">
           <mxGeometry x="0" y="64" width="455" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="meth_33" value="+ setStrategi(strategi : SortStrategy) : void&lt;br&gt;+ urutkan(data : Transaksi[], skenario : String) : HasilSort" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=4;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Consolas,Courier New,monospace;fontSize=11.5;fontColor=#1F2937;" vertex="1" parent="cls_SortService">
+        <mxCell id="meth_33" value="+ setStrategi(strategi : ISortStrategy) : void&lt;br&gt;+ urutkan(data : Transaksi[], skenario : String) : HasilSort" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=4;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Consolas,Courier New,monospace;fontSize=11.5;fontColor=#1F2937;" vertex="1" parent="cls_SortService">
           <mxGeometry x="0" y="72" width="455" height="52" as="geometry" />
         </mxCell>
         <mxCell id="cls_DataService" value="&lt;b&gt;DataService&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;swimlaneFillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=1.6;rounded=1;arcSize=4;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
@@ -149,7 +149,7 @@
         <mxCell id="meth_42" value="+ sort(data : Transaksi[]) : void&lt;br&gt;+ getJumlahPerbandingan() : long&lt;br&gt;+ getNama() : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=4;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Consolas,Courier New,monospace;fontSize=11.5;fontColor=#1F2937;" vertex="1" parent="cls_InsertionSort">
           <mxGeometry x="0" y="72" width="365" height="72" as="geometry" />
         </mxCell>
-        <mxCell id="cls_SortStrategy" value="&lt;span style='font-size:11px;font-weight:normal;color:#374151;'&gt;&amp;laquo;interface&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b&gt;SortStrategy&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#99F6E4;swimlaneFillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.6;rounded=1;arcSize=4;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+        <mxCell id="cls_SortStrategy" value="&lt;span style='font-size:11px;font-weight:normal;color:#374151;'&gt;&amp;laquo;interface&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b&gt;ISortStrategy&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#99F6E4;swimlaneFillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.6;rounded=1;arcSize=4;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
           <mxGeometry x="545" y="980" width="375" height="156" as="geometry" />
         </mxCell>
         <mxCell id="attr_43" value="&lt;i style='color:#9CA3AF;'&gt;(tidak ada atribut)&lt;/i&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Consolas,Courier New,monospace;fontSize=11.5;fontColor=#1F2937;" vertex="1" parent="cls_SortStrategy">
@@ -240,7 +240,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e_tc_ss" value="memilih strategi &amp;amp; urutkan()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=10;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#111827;endArrow=open;endFill=0;endSize=10;strokeColor=#1D4ED8;strokeWidth=1.8;exitX=0.3235;exitY=1.0;exitDx=0;exitDy=0;entryX=0.4835;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_TransaksiController" target="cls_SortService">
-          <mxGeometry relative="1" as="geometry" />
+          <mxGeometry relative="1" as="geometry" x="-0.38" />
         </mxCell>
         <mxCell id="e_tc_ds" value="salin() &amp;amp; hampirTerurut()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=10;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#111827;endArrow=open;endFill=0;endSize=10;strokeColor=#1D4ED8;strokeWidth=1.8;exitX=0.8137;exitY=1.0;exitDx=0;exitDy=0;entryX=0.198;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_TransaksiController" target="cls_DataService">
           <mxGeometry relative="1" as="geometry">
@@ -283,10 +283,10 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e_ss_hs" value="&amp;laquo;membuat&amp;raquo; hasil sort" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=10;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#111827;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;endSize=10;strokeColor=#C2410C;strokeWidth=1.7;exitX=0.0;exitY=0.3629;exitDx=0;exitDy=0;entryX=0.0;entryY=0.4577;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_SortService" target="cls_HasilSort">
-          <mxGeometry relative="1" as="geometry" x="0.45">
+          <mxGeometry relative="1" as="geometry" x="0.82">
             <Array as="points">
-              <mxPoint x="40" y="695" />
-              <mxPoint x="40" y="1480" />
+              <mxPoint x="45" y="695" />
+              <mxPoint x="45" y="1480" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -300,7 +300,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_ds_tr" value="&amp;laquo;membuat&amp;raquo; dari CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=10;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#111827;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;endSize=10;strokeColor=#C2410C;strokeWidth=1.7;exitX=0.9406;exitY=1.0;exitDx=0;exitDy=0;entryX=0.8511;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_DataService" target="cls_Transaksi">
-          <mxGeometry relative="1" as="geometry" x="0.65">
+          <mxGeometry relative="1" as="geometry" x="0.22">
             <Array as="points">
               <mxPoint x="1165" y="915" />
               <mxPoint x="1510" y="915" />
