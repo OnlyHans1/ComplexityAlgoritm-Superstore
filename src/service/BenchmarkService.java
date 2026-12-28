@@ -45,10 +45,10 @@ public class BenchmarkService {
                 System.out.println("Sedang memproses ukuran input n = " + n + " (" + ulang + "x pengulangan)...");
 
                 double totalWaktuInsertion = 0.0;
-                long perbandinganInsertion = 0;
+                long totalPerbandinganInsertion = 0;
 
                 double totalWaktuMerge = 0.0;
-                long perbandinganMerge = 0;
+                long totalPerbandinganMerge = 0;
 
                 for (int r = 0; r < ulang; r++) {
                     Transaksi[] dataDasar;
@@ -66,16 +66,18 @@ public class BenchmarkService {
                     sortService.setStrategi(strategiInsertion);
                     HasilSort hasilIns = sortService.urutkan(dataUntukInsertion, skenario);
                     totalWaktuInsertion = totalWaktuInsertion + hasilIns.getWaktuMs();
-                    perbandinganInsertion = hasilIns.getPerbandingan();
+                    totalPerbandinganInsertion = totalPerbandinganInsertion + hasilIns.getPerbandingan();
 
                     sortService.setStrategi(strategiMerge);
                     HasilSort hasilMer = sortService.urutkan(dataUntukMerge, skenario);
                     totalWaktuMerge = totalWaktuMerge + hasilMer.getWaktuMs();
-                    perbandinganMerge = hasilMer.getPerbandingan();
+                    totalPerbandinganMerge = totalPerbandinganMerge + hasilMer.getPerbandingan();
                 }
 
                 double rataWaktuInsertion = totalWaktuInsertion / ulang;
                 double rataWaktuMerge = totalWaktuMerge / ulang;
+                long perbandinganInsertion = totalPerbandinganInsertion / ulang;
+                long perbandinganMerge = totalPerbandinganMerge / ulang;
 
                 daftarHasil.add(new HasilSort("Insertion Sort", skenario, n, rataWaktuInsertion, perbandinganInsertion));
                 daftarHasil.add(new HasilSort("Merge Sort", skenario, n, rataWaktuMerge, perbandinganMerge));
@@ -116,7 +118,6 @@ public class BenchmarkService {
 
             for (int i = 0; i < hasil.size(); i++) {
                 HasilSort baris = hasil.get(i);
-                // Pakai Locale.US agar angka desimal memakai titik (0.2420), bukan koma (0,2420) yang bisa merusak kolom CSV!
                 String teksBaris = String.format(
                         Locale.US,
                         "%d,%s,%s,%.4f,%d",

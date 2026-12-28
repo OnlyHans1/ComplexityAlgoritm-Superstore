@@ -29,7 +29,7 @@ public class DataService {
             InputStreamReader isr = new InputStreamReader(fis, "windows-1252");
             BufferedReader pembaca = new BufferedReader(isr);
 
-            String baris = pembaca.readLine(); // Lewati header
+            String baris = pembaca.readLine();
 
             while ((baris = pembaca.readLine()) != null) {
                 if (baris.trim().isEmpty()) {
@@ -148,10 +148,46 @@ public class DataService {
     }
 
     public Transaksi[] hampirTerurut(Transaksi[] sumber, int n, int k) {
-        return new Transaksi[0];
+        Transaksi[] data = sampelAcak(sumber, n);
+
+        if (k >= n) {
+            return data;
+        }
+
+        int jumlahTerurut = n - k;
+        Transaksi[] bagianAwal = new Transaksi[jumlahTerurut];
+
+        for (int i = 0; i < jumlahTerurut; i++) {
+            bagianAwal[i] = data[i];
+        }
+
+        pengurut.sort(bagianAwal);
+
+        for (int i = 0; i < jumlahTerurut; i++) {
+            data[i] = bagianAwal[i];
+        }
+
+        return data;
     }
 
     public Transaksi[] terbalik(Transaksi[] sumber, int n) {
-        return new Transaksi[0];
+        Transaksi[] naik = sampelAcak(sumber, n);
+        pengurut.sort(naik);
+
+        Transaksi[] turun = new Transaksi[n];
+        for (int i = 0; i < n; i++) {
+            turun[i] = naik[n - 1 - i];
+        }
+
+        return turun;
+    }
+
+    public boolean sudahTerurut(Transaksi[] data) {
+        for (int i = 1; i < data.length; i++) {
+            if (data[i - 1].getSales() > data[i].getSales()) {
+                return false;
+            }
+        }
+        return true;
     }
 }

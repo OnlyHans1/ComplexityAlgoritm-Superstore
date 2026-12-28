@@ -20,7 +20,7 @@ public class InsertionSort implements ISortStrategy {
             int j = i - 1;
 
             while (j >= 0) {
-                perbandingan = perbandingan + 1; // Operasi dasar: perbandingan sales
+                perbandingan = perbandingan + 1;
                 if (data[j].getSales() > kunci.getSales()) {
                     data[j + 1] = data[j];
                     j = j - 1;

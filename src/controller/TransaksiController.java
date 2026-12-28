@@ -69,6 +69,7 @@ public class TransaksiController {
         int pilihanUkuran = bacaAngka("Masukkan pilihan (1/2): ");
 
         Transaksi[] dataUji;
+        String namaSkenario = "Asli";
         if (pilihanUkuran == 1) {
             dataUji = dataService.salin(data);
         } else if (pilihanUkuran == 2) {
@@ -77,19 +78,40 @@ public class TransaksiController {
                 System.out.println("Ukuran input n harus lebih dari 0.");
                 return;
             }
-            dataUji = dataService.sampelAcak(data, n);
+
+            System.out.println("\nPilih Skenario Data:");
+            System.out.println("1. Acak (average case)");
+            System.out.println("2. Hampir Terurut (k = 10 data baru di akhir)");
+            System.out.println("3. Terurut Terbalik (worst case Insertion Sort)");
+            int pilihanSkenario = bacaAngka("Masukkan pilihan (1/2/3): ");
+
+            if (pilihanSkenario == 1) {
+                namaSkenario = "Acak";
+                dataUji = dataService.sampelAcak(data, n);
+            } else if (pilihanSkenario == 2) {
+                namaSkenario = "Hampir Terurut";
+                dataUji = dataService.hampirTerurut(data, n, 10);
+            } else if (pilihanSkenario == 3) {
+                namaSkenario = "Terbalik";
+                dataUji = dataService.terbalik(data, n);
+            } else {
+                System.out.println("Pilihan skenario tidak valid.");
+                return;
+            }
         } else {
             System.out.println("Pilihan ukuran tidak valid.");
             return;
         }
 
-        HasilSort hasil = sortService.urutkan(dataUji, "Acak / Asli");
+        HasilSort hasil = sortService.urutkan(dataUji, namaSkenario);
 
         System.out.println("\n================ HASIL PENGURUTAN TRANSAKSI ================");
         System.out.println("Algoritma                : " + hasil.getAlgoritma());
+        System.out.println("Skenario Data            : " + hasil.getSkenario());
         System.out.println("Ukuran Input (n)         : " + hasil.getN() + " transaksi");
         System.out.println("Operasi Dasar C(n)       : " + hasil.getPerbandingan() + " perbandingan sales");
         System.out.printf("Running Time T(n)        : %.4f ms%n", hasil.getWaktuMs());
+        System.out.println("Verifikasi Terurut       : " + (dataService.sudahTerurut(dataUji) ? "YA (menaik berdasarkan Sales)" : "TIDAK - ADA KESALAHAN!"));
         System.out.println("============================================================");
 
         int tampil = 5;
@@ -140,6 +162,8 @@ public class TransaksiController {
         System.out.printf("%-20s | %-12d | %15.4f ms | %20d%n",
                 hasilMer.getAlgoritma(), hasilMer.getN(), hasilMer.getWaktuMs(), hasilMer.getPerbandingan());
         System.out.println("============================================================================");
+        System.out.println("Verifikasi terurut   : Insertion Sort = " + dataService.sudahTerurut(salinanUntukInsertion)
+                + ", Merge Sort = " + dataService.sudahTerurut(salinanUntukMerge));
         System.out.println("Kesimpulan: Pada data hampir terurut (pembaruan inkremental k kecil),");
         System.out.println("Insertion Sort bekerja mendekati Best-Case O(n) tanpa alokasi array baru.");
     }
