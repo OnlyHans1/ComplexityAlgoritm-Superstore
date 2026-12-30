@@ -12,7 +12,6 @@ public class SortService {
 
     public HasilSort urutkan(Transaksi[] data, String skenario) {
         if (strategi == null) {
-            System.out.println("Peringatan: Strategi algoritma belum dipilih!");
             return null;
         }
 
@@ -21,15 +20,12 @@ public class SortService {
         long waktuSelesai = System.nanoTime();
 
         double waktuMs = (waktuSelesai - waktuMulai) / 1000000.0;
-        long jumlahPerbandingan = strategi.getJumlahPerbandingan();
-        String namaAlgoritma = strategi.getNama();
-
         return new HasilSort(
-                namaAlgoritma,
+                strategi.getNama(),
                 skenario,
                 data.length,
                 waktuMs,
-                jumlahPerbandingan
+                strategi.getJumlahPerbandingan()
         );
     }
 }

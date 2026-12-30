@@ -1,0 +1,61 @@
+n,skenario,algoritma,waktu_ms,perbandingan
+100,Hampir Terurut,Insertion Sort,0.0031,540
+100,Hampir Terurut,Merge Sort,0.0095,383
+200,Hampir Terurut,Insertion Sort,0.0053,1210
+200,Hampir Terurut,Merge Sort,0.0182,848
+400,Hampir Terurut,Insertion Sort,0.0093,2323
+400,Hampir Terurut,Merge Sort,0.0354,1869
+600,Hampir Terurut,Insertion Sort,0.0136,3615
+600,Hampir Terurut,Merge Sort,0.0554,2964
+800,Hampir Terurut,Insertion Sort,0.0156,4414
+800,Hampir Terurut,Merge Sort,0.0717,4099
+1000,Hampir Terurut,Insertion Sort,0.0200,5374
+1000,Hampir Terurut,Merge Sort,0.0993,5100
+5000,Hampir Terurut,Insertion Sort,0.1504,29345
+5000,Hampir Terurut,Merge Sort,0.6239,32079
+10000,Hampir Terurut,Insertion Sort,0.3266,68688
+10000,Hampir Terurut,Merge Sort,1.1940,69096
+50000,Hampir Terurut,Insertion Sort,1.2019,266952
+50000,Hampir Terurut,Merge Sort,6.6867,402065
+100000,Hampir Terurut,Insertion Sort,2.5375,588368
+100000,Hampir Terurut,Merge Sort,14.1970,854028
+100,Acak,Insertion Sort,0.0215,2647
+100,Acak,Merge Sort,0.0147,539
+200,Acak,Insertion Sort,0.0486,9920
+200,Acak,Merge Sort,0.0321,1290
+400,Acak,Insertion Sort,0.1449,40352
+400,Acak,Merge Sort,0.0721,2964
+600,Acak,Insertion Sort,0.3144,89416
+600,Acak,Merge Sort,0.1128,4800
+800,Acak,Insertion Sort,0.5503,158659
+800,Acak,Merge Sort,0.1678,6724
+1000,Acak,Insertion Sort,0.9008,254929
+1000,Acak,Merge Sort,0.2213,8692
+5000,Acak,Insertion Sort,22.0581,6224964
+5000,Acak,Merge Sort,1.4028,55201
+10000,Acak,Insertion Sort,95.7218,25085442
+10000,Acak,Merge Sort,2.9540,120384
+50000,Acak,Insertion Sort,2916.9088,625234077
+50000,Acak,Merge Sort,16.7519,718253
+100000,Acak,Insertion Sort,10587.6543,2503390827
+100000,Acak,Merge Sort,34.8679,1536425
+100,Terbalik,Insertion Sort,0.0164,4950
+100,Terbalik,Merge Sort,0.0079,316
+200,Terbalik,Insertion Sort,0.0665,19899
+200,Terbalik,Merge Sort,0.0163,735
+400,Terbalik,Insertion Sort,0.2585,79796
+400,Terbalik,Merge Sort,0.0341,1675
+600,Terbalik,Insertion Sort,0.5698,179688
+600,Terbalik,Merge Sort,0.0558,2684
+800,Terbalik,Insertion Sort,1.0185,319574
+800,Terbalik,Merge Sort,0.0768,3773
+1000,Terbalik,Insertion Sort,1.5878,499443
+1000,Terbalik,Merge Sort,0.0996,4996
+5000,Terbalik,Insertion Sort,51.1516,12495631
+5000,Terbalik,Merge Sort,0.7013,30969
+10000,Terbalik,Insertion Sort,209.0760,49981977
+10000,Terbalik,Merge Sort,1.4607,69866
+50000,Terbalik,Insertion Sort,5278.1617,1249557141
+50000,Terbalik,Merge Sort,7.6029,433262
+100000,Terbalik,Insertion Sort,19787.5878,4998154580
+100000,Terbalik,Merge Sort,15.6520,930265

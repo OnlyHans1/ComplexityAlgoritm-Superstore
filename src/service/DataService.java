@@ -12,17 +12,19 @@ import java.util.Random;
 
 public class DataService {
     private Random random;
-    private MergeSort pengurut;
+    private ISortStrategy pengurut;
+    private int barisGagal;
 
-    public DataService() {
+    public DataService(ISortStrategy pengurut) {
         this.random = new Random(42);
-        this.pengurut = new MergeSort();
+        this.pengurut = pengurut;
+        this.barisGagal = 0;
     }
 
     public Transaksi[] bacaCsv(String path) {
         File file = cariFileCsv(path);
         ArrayList<Transaksi> daftar = new ArrayList<Transaksi>();
-        int barisGagal = 0;
+        barisGagal = 0;
 
         try {
             FileInputStream fis = new FileInputStream(file);
@@ -55,7 +57,6 @@ public class DataService {
 
             pembaca.close();
         } catch (IOException e) {
-            System.out.println("Gagal membaca file CSV: " + e.getMessage());
             return new Transaksi[0];
         }
 
@@ -64,8 +65,11 @@ public class DataService {
             hasil[i] = daftar.get(i);
         }
 
-        System.out.println("Berhasil memuat " + hasil.length + " transaksi dari CSV (gagal: " + barisGagal + ").");
         return hasil;
+    }
+
+    public int getBarisGagal() {
+        return barisGagal;
     }
 
     private File cariFileCsv(String path) {
